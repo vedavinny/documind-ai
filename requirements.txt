@@ -1,0 +1,28 @@
+# Core RAG stack
+langchain==0.2.16
+langchain-community==0.2.16
+
+# LLM — Groq (free, fast LLaMA-3 API)
+groq==0.9.0
+
+# Embeddings — runs on CPU, no GPU needed
+sentence-transformers==3.0.1
+
+# Vector store
+faiss-cpu==1.8.0
+
+# PDF parsing
+PyMuPDF==1.24.9
+
+# API backend
+fastapi==0.112.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9    # required for FastAPI file uploads
+pydantic==2.8.2
+
+# Frontend
+streamlit==1.37.1
+requests==2.32.3
+
+# Utilities
+numpy==1.26.4

@@ -1,0 +1,32 @@
+# docker-compose.yml
+# ─────────────────────────────────────────────────────────────────
+# Runs both services with one command: docker-compose up --build
+# ─────────────────────────────────────────────────────────────────
+
+version: "3.9"
+
+services:
+
+  backend:
+    build: .
+    container_name: documind_backend
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}   # set in .env file or export before running
+    volumes:
+      - ./data:/app/data               # persist uploads & FAISS index across restarts
+
+  frontend:
+    build: .
+    container_name: documind_frontend
+    command: streamlit run frontend/app.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+    depends_on:
+      - backend
+    volumes:
+      - ./data:/app/data

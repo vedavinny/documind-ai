@@ -1,0 +1,24 @@
+# .gitignore
+
+# Secrets — NEVER commit
+.env
+
+# Data (too large for git)
+data/uploads/
+data/faiss_index/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
